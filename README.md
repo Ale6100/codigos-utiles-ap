@@ -112,7 +112,7 @@ npm test          # Ejecuta la suite unitaria con Vitest
 npm run build     # Compila src/ a dist/ (JS + .d.ts)
 ```
 
-La integración continua en `.github/workflows/ci.yml` valida `npm ci`, `npm run typecheck`, `npm test` y `npm run build` en cada `push` y `pull_request` sobre `main`.
+La integración continua en `.github/workflows/ci.yml` valida `npm ci`, `npm run typecheck`, `npm test` y `npm run build` en cada `push` y `pull_request` sobre `main`. Al subir un tag `v*.*.*`, `.github/workflows/release.yml` publica el paquete en npm mediante Trusted Publishing (OIDC) y crea el Release en GitHub con notas autogeneradas.
 
 ## Licencia
 
