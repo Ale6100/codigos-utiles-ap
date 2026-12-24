@@ -3,12 +3,22 @@
   "version": "1.16.1",
   "description": "Colección de funciones y utilidades para facilitar el desarrollo en TypeScript y JavaScript.",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "start": "node dist/index.js",
-    "build": "tsc --watch",
-    "dev": "node --watch dist/index.js",
-    "test": "node --watch index.test.js"
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [
     "Utils",
@@ -25,7 +35,7 @@
   "author": {
     "name": "Alejandro Portaluppi",
     "email": "alejandro_portaluppi@outlook.com",
-    "url": "https://portfolioalejandrop.netlify.app/"
+    "url": "https://portfolioalejandrop.vercel.app"
   },
   "license": "ISC",
   "repository": {
@@ -37,6 +47,7 @@
   },
   "homepage": "https://github.com/Ale6100/codigos-utiles-ap#readme",
   "devDependencies": {
-    "typescript": "^5.8.3"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
